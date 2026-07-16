@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flip Card UI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page">
+    <h1 class="title">Tap the <span>Cards</span> to Reveal</h1>
+
+    <div class="cards-row">
+
+      <!-- Card 1: WIN card -->
+      <div class="flip-card" data-result="win" tabindex="0">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="card-backside.png" alt="Card Back">
+          </div>
+          <div class="flip-card-back">
+            <img src="king-card.png" alt="King Card">
+            <div class="result-overlay win-text">YOU WON 🎉</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: LOSE card -->
+      <div class="flip-card" data-result="lose" tabindex="0">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="./card-backside.png" alt="Card Back">
+          </div>
+          <div class="flip-card-back">
+            <img src="joker-card.png" alt="Joker Card">
+            <div class="result-overlay lose-text">YOU LOSE 😢</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: LOSE card -->
+      <div class="flip-card" data-result="lose" tabindex="0">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="./king-card.png" alt="king-card">
+          </div>
+          <div class="flip-card-back">
+        </div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="hint" id="hintText">Click on any card</p>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>

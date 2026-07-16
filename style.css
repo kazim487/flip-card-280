@@ -1,0 +1,154 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: blanchedalmond
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.page {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.title {
+  color: #eee;
+  font-size: 2rem;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+.title span {
+  background: linear-gradient(90deg, #ff2e63, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cards-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: nowrap;
+  perspective: 1500px;
+}
+
+.flip-card {
+  display: block;
+  width: 200px;
+  height: 290px;
+  flex-shrink: 0;
+  cursor: pointer;
+  outline: none;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(255, 46, 99, 0.35),
+              0 0 50px rgba(255, 215, 0, 0.15);
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200px;
+  height: 290px;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.flip-card-front img,
+.flip-card-back img {
+  width: 200px;
+  height: 290px;
+  object-fit: cover;
+  display: block;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+.flip-card:hover .flip-card-inner {
+  box-shadow: 0 0 35px rgba(255, 46, 99, 0.55),
+              0 0 70px rgba(255, 215, 0, 0.3);
+}
+
+/* result text overlay on the back of each card */
+.result-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 8px 0;
+  font-weight: bold;
+  font-size: 0.95rem;
+  text-align: center;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.win-text {
+  background: rgba(0, 180, 90, 0.85);
+}
+
+.lose-text {
+  background: rgba(220, 30, 60, 0.85);
+}
+
+.hint {
+  color: #999;
+  margin-top: 30px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+  .cards-row {
+    gap: 12px;
+  }
+  .flip-card,
+  .flip-card-front,
+  .flip-card-back {
+    width: 100px;
+    height: 145px;
+  }
+  .flip-card-front img,
+  .flip-card-back img {
+    width: 100px;
+    height: 145px;
+  }
+  .result-overlay {
+    font-size: 0.6rem;
+    padding: 4px 0;
+  }
+  .title {
+    font-size: 1.3rem;
+  }
+}
